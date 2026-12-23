@@ -1,0 +1,29 @@
+{
+  "widths": [
+    32,
+    80
+  ],
+  "epochs": [
+    1,
+    8,
+    16,
+    32
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "train": 400,
+  "holdout": 200,
+  "params": {
+    "activation": "relu",
+    "solver": "adam",
+    "batch_size": 50,
+    "learning_rate_init": 0.005
+  },
+  "python": "3.12.8",
+  "sklearn": "1.5.1",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3"
+}
