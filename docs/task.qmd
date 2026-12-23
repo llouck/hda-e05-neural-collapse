@@ -1,0 +1,139 @@
+---
+title: "神经网络学会分类后，同类图片会聚在一起吗？"
+subtitle: "E05 · 机器学习前沿"
+lang: zh-CN
+toc: true
+toc-title: "目录"
+toc-depth: 2
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    theme: default
+    code-copy: true
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry: margin=23mm
+    fontsize: 11pt
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \IfFontExistsTF{Noto Serif CJK SC}{
+          \setmainfont{Noto Serif CJK SC}
+          \setsansfont{Noto Sans CJK SC}
+          \setmonofont{Noto Sans Mono CJK SC}
+        }{
+          \IfFontExistsTF{Microsoft YaHei}{
+            \setmainfont{Microsoft YaHei}
+            \setsansfont{Microsoft YaHei}
+            \setmonofont{Microsoft YaHei}
+          }{
+            \IfFontExistsTF{PingFang SC}{
+              \setmainfont{PingFang SC}\setsansfont{PingFang SC}\setmonofont{PingFang SC}
+            }{
+              \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+              \setsansfont{FandolHei-Regular.otf}\setmonofont{FandolFang-Regular.otf}
+            }
+          }
+        }
+        \XeTeXlinebreaklocale "zh"
+        \XeTeXlinebreakskip=0pt plus 1pt
+        \setlength{\emergencystretch}{3em}
+        \linespread{1.18}
+---
+
+# 从这里开始
+
+先写下一个你愿意检验的判断，然后完整解压，在 Jupyter 中打开 `lab.ipynb`。第一个代码格中的 `extra` 先保持 `None`。运行至第 3 节核对首轮结果，再从头运行完整实验。修改前先另存文件。遇到缺少库的问题，在本目录终端中运行以下两行。
+
+```bash
+python -m pip install -r requirements.txt
+python -m jupyterlab
+```
+
+数据文件 `data.npz` 与 Notebook 同层。`preview.csv` 仅为 X 左上角的预览。完整复现无需重新生成数据。若需重建，可在副本目录运行 `python make_data.py`。请在 `evidence.csv` 中保留证据，修改 `paper.qmd` 完成论文。
+
+## E05　神经网络学会分类后，同类图片会聚在一起吗？
+
+**机器学习前沿 · 进阶探索 · 约 10–12 小时**
+
+隐藏层表示与神经坍缩的局部诊断。准确率不再提升时，隐藏层还在变化吗？
+
+### 研究设计
+
+- **数据**　公开数据，手写数字。X 的每行是一张 8×8 的图像，64 列按行展开，0 至 16 表示笔画强度。y 是 0 至 9 的数字。按类别分层用种子 17 从 1797 张取 600 张，未使用书写者编号。原库本身是 UCI 的测试部分，本实验在这份副本内部另作教学划分，无法据此声称能推广至全新书写者。
+- **比较对象**　A 为训练样本，B 为评估样本。记录类内与类间散度之比。
+- **自变量**　训练轮数。先跑 1、8、32，再自行选取 4 或 16 中的一档。说明选择理由。
+- **必须交出的证据**　计算同类到中心、类中心到总中心的平均平方距离。按轮数对照准确率，指出这个标量与论文完整 NC1–NC4 条件的差距。
+
+公开数据 · Alpaydin & Kaynak，Optical Recognition of Handwritten Digits，UCI Machine Learning Repository。取自 scikit-learn 的 load_digits。[数据来源及引用](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits)。分层抽取、保存为 NPZ。原始数据按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名，复用时保留原作者、链接与改动说明。
+
+### 实验指导
+
+1. 先写下预测。把训练轮数从 1 改到 32，你认为 A 与 B 的差距会怎样变化？
+2. 比较种子 17、29、43 的结果。在同一轮内比较两条路线，再看三轮均值和样本标准差。
+3. 用明细表核对第一轮。列 a、b、c 依次表示分类准确率,类内散度,类间散度。每个子集单独算中心，只用于事后诊断。比较分子与分母，不要把比值下降直接写成类内收缩。
+4. 新增一档后，主结果表应有 12 行。把最出乎意料的一行写进结果段。
+
+**纸笔练习**　类内散度从 4 升至 6，类间从 8 升至 24，比值怎么变？
+
+**核对思路**　从 0.5 降到 0.25。类内散度其实在上升，因此必须同时记录分子和分母。
+
+**答辩自检**　若类间距离翻倍而类内不变，比值会怎样？
+
+**选做**　把隐藏层改为 32 维，检查现象是否保持。
+
+### 从证据到论文
+
+附一张“原论文做了什么、我保留什么、删掉什么、会造成什么影响”的对应表。完成一次机制对照，明确不能复现的结论。
+
+**正文路线**　原研究的问题 → 原模型与简化对应 → 控制实验 → 结果与机制 → 不能推广到哪里。
+
+**专属评分**　原文问题与定位 6 分，实验对应和删减 9 分，机制证据及外推边界 10 分。
+
+### 参考文献与阅读任务
+
+至少 2 篇，其中一篇是原始研究，另一篇作延伸或对照。核对发表状态。 以下为阅读入口。请记录实际读过的章节、图号或页码。
+
+1. [Papyan, Han & Donoho (2020). Prevalence of neural collapse during the terminal phase of deep learning training. PNAS.](https://doi.org/10.1073/pnas.2015509117)
+
+   列出四个现象，指出标量散度比没有测到什么。
+
+2. [Mixon, Parshall & Pi (2020). Neural collapse with unconstrained features. 作者预印本。](https://arxiv.org/abs/2011.11619)
+
+   区分自由特征理论模型与一层网络。
+
+3. [Goodfellow, Bengio & Courville (2016). Deep Learning. MIT Press.](https://www.deeplearningbook.org/)
+
+   第 6 章查 softmax、隐藏层和表示。
+
+## 三次检查与提交
+
+1. **第 7 天**　提交题号、一句预测、一句理由和第一对结果。
+2. **第 14 天**　增加自选设置，提交一张图、一份证据表草稿和一个未解释的问题。
+3. **第 21 天**　提交题号与学号命名的 ZIP。内含论文 PDF、保存运行结果的 Notebook、数据、输出目录、证据表及新增代码，并准备 90 秒说明。具体日期以教师公告为准。
+
+建议正文 2000–3500 个汉字，综述可至 4000 字。至少有一张图、一张表和一个限制。图注写清 A、B、横纵轴和单位。不要把三次重复当作三个独立总体，也不要从模拟数据推断真实平台、临床或市场效果。
+
+**复现清单**　`results.csv` 是逐轮结果，`summary.csv` 是汇总表，`detail.csv` 可追溯第二份证据，`compare.png` 是比较图，`protocol.json` 记录参数、版本与个人判断。论文中至少追溯一个数到原始记录。重跑会更新同题的输出，请先备份需要保留的版本。
+
+**AI 使用说明**　可用 AI 解释报错、检查逻辑。预测、运行、判断与引文核对应由本人完成。文末列出工具、用途及一条亲自验证或否决的建议，未使用请写明。
+
+## 百分制评价
+
+| 项目 | 分值 | 核验重点 |
+| --- | --- | --- |
+| 问题与预测 | 10 | 能指出比较对象、改变的量和预测理由。 |
+| 数据与实验设计 | 20 | 解释行列、来源与划分，保证两路线可比，指出一个风险。 |
+| 本类型核心证据 | 25 | 按所选类别的分项给分。 |
+| 结果与解释 | 20 | 有单位和分母，给出配对数值、波动与反例，解释图表。 |
+| 可复现与核验 | 15 | 能从头运行，留下自选值和输出，关键数字可追溯。 |
+| 写作、引用与说明 | 10 | 论证清晰，文献可定位，披露工具使用并能解释自己的工作。 |
+
+各题共享以上框架，其中 25 分按题型分别评定。进阶题和选做项不自动加分。
+
+
+
+本题专属 25 分的分配见前文。题型的最低阅读要求与专属证据必须同时满足。

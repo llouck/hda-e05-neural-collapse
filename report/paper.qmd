@@ -1,0 +1,133 @@
+---
+title: "隐藏层表示与神经坍缩的局部诊断"
+subtitle: "E05 · 机器学习前沿 · 姓名、学号、班级"
+lang: zh-CN
+toc: false
+toc-title: "目录"
+toc-depth: 2
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    theme: default
+    code-copy: true
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry: margin=23mm
+    fontsize: 11pt
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \IfFontExistsTF{Noto Serif CJK SC}{
+          \setmainfont{Noto Serif CJK SC}
+          \setsansfont{Noto Sans CJK SC}
+          \setmonofont{Noto Sans Mono CJK SC}
+        }{
+          \IfFontExistsTF{Microsoft YaHei}{
+            \setmainfont{Microsoft YaHei}
+            \setsansfont{Microsoft YaHei}
+            \setmonofont{Microsoft YaHei}
+          }{
+            \IfFontExistsTF{PingFang SC}{
+              \setmainfont{PingFang SC}\setsansfont{PingFang SC}\setmonofont{PingFang SC}
+            }{
+              \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+              \setsansfont{FandolHei-Regular.otf}\setmonofont{FandolFang-Regular.otf}
+            }
+          }
+        }
+        \XeTeXlinebreaklocale "zh"
+        \XeTeXlinebreakskip=0pt plus 1pt
+        \setlength{\emergencystretch}{3em}
+        \linespread{1.18}
+---
+
+> 写作提示　替换题名和身份信息，填完正文后删掉所有提示段落。若图表尚未生成，本模板仍可直接渲染。
+
+## 摘要与关键词
+
+> 最后填写。150–250 字，说明问题、证据、关键数值与边界。另列 3–5 个关键词。
+
+［在这里填写］
+
+## 1　问题与预测
+
+> 准确率不再提升时，隐藏层还在变化吗？ 用生活语言解释它为什么有意思。写下实验前的预测和理由，定义至少一个可以改变你想法的结果。
+
+［在这里填写］
+
+## 2　原研究的问题
+
+> 至少 2 篇，其中一篇是原始研究，另一篇作延伸或对照。核对发表状态。 说明符号、对象和数据来源。把“手写数字”的一行、一列或一个观测单位说清。
+
+［在这里填写］
+
+## 3　原模型与简化对应
+
+> 按原论文公式或图号写出对应关系。说清保留和删去的环节。
+
+［在这里填写］
+
+## 4　控制实验
+
+> 指出固定量、唯一改变的量、对照路线、随机性及度量。 计算同类到中心、类中心到总中心的平均平方距离。按轮数对照准确率，指出这个标量与论文完整 NC1–NC4 条件的差距。
+
+［在这里填写］
+
+## 5　结果与机制
+
+> 比较训练样本与评估样本。自选的训练轮数是多少，为什么？报告类内与类间散度之比的均值、标准差、一个配对结果和一个异常细节。图与表各至少一件。
+
+［在这里填写］
+
+## 图 1　图题与解读
+
+> 说明横纵轴、单位、A/B 含义和三轮的含义。用两个具体数字描述最值得注意的差异。
+
+［在这里填写］
+
+运行实验后，将下一行代码移出代码围栏即可插入本题图。
+
+```markdown
+![请补充变量、分组和单位](../experiment/output/compare.png)
+```
+
+## 表 1　结果和证据
+
+> 插入或录入有列名的数据表。设置、两组结果、分母或波动、证据出处要齐全。可另附 `evidence.csv` 的填写版。
+
+［在这里填写］
+
+| 训练轮数 | A 的均值及波动 | B 的均值及波动 | 核验记录 |
+| --- | --- | --- | --- |
+| 1 | … | … | … |
+| 8 | … | … | … |
+| 32 | … | … | … |
+| 自选 | … | … | … |
+
+## 6　不能推广到哪里
+
+> 若类间距离翻倍而类内不变，比值会怎样？ 说明一种替代解释，指出本题最可能误导人的环节和补做什么才能区分。
+
+［在这里填写］
+
+## 7　结论
+
+> 用三句话回答开头的问题，依次写观察、解释、边界。避免把相关写成因果，模拟结果仅对设定情形成立。
+
+［在这里填写］
+
+## 参考文献
+
+> 按正文引用顺序列出实际阅读的来源，含作者、年份、标题、期刊或会议、DOI 或网址。正文用 [1] 等对应，数据来源另列。
+
+［在这里填写］
+
+## 附录　复现与工具说明
+
+> 填写 Python 与库版本、数据文件、设置、随机种子、运行顺序、证据表位置。列出 AI 工具、用途、采纳或否决的一条建议及核验依据，未使用则写明。
+
+［在这里填写］
+
